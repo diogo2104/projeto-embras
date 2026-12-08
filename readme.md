@@ -1,42 +1,43 @@
-Sistema de Gerenciamento de Publicidades
-📌 Sobre o projeto
+# Projeto Embras — Gerenciamento de Publicidades
 
-Sistema desenvolvido como teste técnico para o Grupo Embras, com o objetivo de gerenciar publicidades vinculadas a múltiplos estados.
+Aplicação full stack desenvolvida como teste técnico para o Grupo Embras, com objetivo de gerenciar publicidades vinculadas a múltiplos estados.
 
-Tecnologias utilizadas
-- Angular + PrimeNG (Frontend)
-- Ruby on Rails (Backend) 
-- PostgreSQL (Banco de dados)
-- Docker + Docker Compose
+## Funcionalidades
+- Cadastro, edição, listagem e encerramento de publicidades.
+- Upload e apresentação de imagens.
+- Associação de publicidades a estados.
 
-🚀 Como rodar o projeto
-1 - Clone o repositório:
-  git clone URL_DO_REPOSITORIO
+## Tecnologias
+Angular, PrimeNG, Ruby on Rails, PostgreSQL e Docker Compose.
 
-2 - Acesse a pasta:
-cd "Projeto Embras"
+## Arquitetura
+```text
+Frontend Angular -> API Rails -> PostgreSQL
+                         |
+                         +-- armazenamento de imagens
+```
 
-3 - Execute:
+## Execução local
+Com Docker e Docker Compose instalados:
+
+```sh
+git clone https://github.com/diogo2104/projeto-embras.git
+cd projeto-embras
 docker compose up --build
+```
 
-🌐 Acessos
+- Frontend: http://localhost:4200
+- Backend: http://localhost:3000
 
-Frontend:
-http://localhost:4200
+## Estrutura
+- `frontend/`: aplicação Angular.
+- `backend/`: API Rails, modelos, controllers, migrations e configuração.
+- `docker-compose.yml`: serviços locais.
 
-Backend:
-http://localhost:3000
+## Segurança
+O ambiente Docker atual é de desenvolvimento. Não reutilize os valores de senha locais em produção. Configure segredos fora do Git, controle de acesso, TLS e armazenamento adequado de uploads antes de qualquer implantação pública.
 
-📋 Funcionalidades
-Cadastro de publicidades
-Edição de publicidades
-Listagem com imagem
-Encerramento de publicidade
-Upload de imagem
-Associação com múltiplos estados
+## Estado
+Demonstração técnica. Build, testes e fluxos completos devem ser validados no ambiente de destino.
 
-🐳 Docker
-O projeto está totalmente containerizado, permitindo execução com um único comando:
-docker compose up --build
-
-Desenvolvido por Diogo Alessandro de Paula.
+**Autor:** Diogo Alessandro de Paula.
