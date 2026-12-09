@@ -26,3 +26,11 @@ backend/config/master.key
 *.keystore
 .DS_Store
 Thumbs.db
+
+# Configuração local e cópias de banco
+.envrc
+.envrc.local
+*.dump
+*.sql.gz
+*.sqlite-wal
+*.sqlite-shm
