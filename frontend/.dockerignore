@@ -1,0 +1,21 @@
+# Generated files and local dependencies
+node_modules/
+dist/
+.angular/
+coverage/
+.git/
+
+# Local configuration and sensitive files
+**/.env
+**/.env.*
+**/.envrc
+**/.envrc.local
+**/*.pem
+**/*.key
+**/*.p8
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.keystore
+**/*.dump
+**/*.sql.gz
