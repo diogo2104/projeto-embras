@@ -52,3 +52,9 @@ Demonstração técnica. Build, testes e fluxos completos devem ser validados no
 - Frontend Docker usa `npm ci` e o lockfile versionado.
 
 Antes de integrar, executar `bundle exec rails test` com banco PostgreSQL descartável e `npm ci && npm run build` no frontend. A validação de conflito de datas ainda necessita proteção contra concorrência no banco, e a API não possui autenticação/autorização homologadas. Não expor o CRUD a dados reais. As alterações foram propostas em branch separada.
+
+## Configuração segura do Docker Compose (proposta em revisão)
+
+Antes de executar `docker compose up --build`, defina `POSTGRES_PASSWORD` no ambiente do terminal ou em um arquivo `.env` local ignorado pelo Git. Use uma senha exclusiva e forte; não publique o valor. O Compose desta revisão rejeita senha ausente ou vazia. Exemplo para criar uma senha local (não cole a saída no Git): `openssl rand -hex 32`.
+
+Em instalações existentes, alterar a variável não redefine automaticamente a senha do usuário no volume PostgreSQL. Faça backup e coordene a rotação da credencial no banco antes de alterar o ambiente; não remova volumes para corrigir autenticação. Esta mudança está sujeita à validação de inicialização e conexão com Docker/PostgreSQL.
