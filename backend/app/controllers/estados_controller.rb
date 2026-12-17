@@ -1,6 +1,6 @@
 class EstadosController < ApplicationController
   def index
-    estados = Estado.all
+    estados = Estado.order(:descricao, :id)
     render json: estados
   end
 
@@ -31,7 +31,7 @@ class EstadosController < ApplicationController
 
   def destroy
     estado = Estado.find(params[:id])
-    estado.destroy
+    estado.destroy!
     head :no_content
   end
 

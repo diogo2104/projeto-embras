@@ -46,13 +46,15 @@ class PublicidadesController < ApplicationController
 
   def destroy
     publicidade = Publicidade.find(params[:id])
-    publicidade.destroy
+    publicidade.destroy!
     head :no_content
   end
 
   def encerrar
     publicidade = Publicidade.find(params[:id])
-    publicidade.update!(encerrada_em: Time.current)
+    publicidade.with_lock do
+      publicidade.update!(encerrada_em: Time.current) unless publicidade.encerrada?
+    end
     render json: publicidade_json(publicidade)
   end
 
@@ -72,12 +74,9 @@ class PublicidadesController < ApplicationController
   end
 
   def publicidade_json(publicidade)
-    host = ENV.fetch("APP_HOST", "localhost")
-    port = ENV.fetch("APP_PORT", "3000")
-
     imagem_url =
       if publicidade.imagem.attached?
-        "http://#{host}:#{port}#{rails_blob_path(publicidade.imagem, only_path: true)}"
+        rails_blob_path(publicidade.imagem, only_path: true)
       else
         nil
       end
