@@ -1,5 +1,11 @@
 # Projeto Embras — Gerenciamento de Publicidades
 
+**Resumo técnico:** Teste técnico full stack com Angular, Rails, PostgreSQL e Docker.
+
+**Para revisão de código:** [Arquitetura](docs/architecture-overview.md) · [Segurança](SECURITY.md) · [Revisão em andamento](https://github.com/diogo2104/projeto-embras/pull/9) · [CI](https://github.com/diogo2104/projeto-embras/actions)
+
+**Validação (17/12/2026):** A revisão propõe validações de domínio e configuração; dependências Ruby, autorização e integração de banco pendentes. As alterações do PR não equivalem a uma versão homologada.
+
 Aplicação full stack desenvolvida como teste técnico para o Grupo Embras, com objetivo de gerenciar publicidades vinculadas a múltiplos estados.
 
 ## Funcionalidades
